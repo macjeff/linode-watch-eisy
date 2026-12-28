@@ -1,0 +1,427 @@
+{
+  "editors": [
+    {
+      "id": "lw_state",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-12",
+          "names": {
+            "0": "Running",
+            "1": "Offline",
+            "2": "Booting",
+            "3": "Rebooting",
+            "4": "Shutting Down",
+            "5": "Busy",
+            "6": "Being Set Up",
+            "7": "Moving",
+            "8": "Being Changed",
+            "9": "Stopped",
+            "10": "Suspended For Billing",
+            "11": "Cannot Check",
+            "12": "Not Found"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lw_all",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-3",
+          "names": {
+            "0": "All Running",
+            "1": "Problem",
+            "2": "Cannot Check",
+            "3": "No Key"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lw_answers",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-2",
+          "names": {
+            "0": "Not Checked",
+            "1": "Yes",
+            "2": "No"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lw_snap",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-3",
+          "names": {
+            "0": "None Yet",
+            "1": "In Progress",
+            "2": "Finished",
+            "3": "Failed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lw_backup",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-4",
+          "names": {
+            "0": "None Yet",
+            "1": "Done",
+            "2": "In Progress",
+            "3": "Not In Last Day",
+            "4": "Failed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lw_yesno",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "No",
+            "1": "Yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lw_onoff",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "Off",
+            "1": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lw_time",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0",
+          "names": {
+            "0": "None Yet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lw_hours",
+      "ranges": [
+        {
+          "uom": "20",
+          "min": 0,
+          "max": 1000000,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "lw_percent",
+      "ranges": [
+        {
+          "uom": "51",
+          "min": 0,
+          "max": 100000,
+          "prec": 1
+        }
+      ]
+    },
+    {
+      "id": "lw_number",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 10000000,
+          "prec": 2
+        }
+      ]
+    },
+    {
+      "id": "lw_count",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 10000,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "Linode Watch",
+      "icon": "GenericCtl",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "TESTALERT",
+            "name": "Send Test Alert",
+            "native": "false"
+          },
+          {
+            "id": "RESTART",
+            "name": "Restart Plugin"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "servers",
+      "name": "Linode Servers",
+      "icon": "Sensor",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Servers",
+          "editor": "lw_all"
+        },
+        {
+          "id": "GV1",
+          "name": "Server Count",
+          "editor": "lw_count"
+        },
+        {
+          "id": "GV2",
+          "name": "Servers With a Problem",
+          "editor": "lw_count"
+        },
+        {
+          "id": "GV3",
+          "name": "Backed Up In Last Day",
+          "editor": "lw_count"
+        },
+        {
+          "id": "GV4",
+          "name": "Latest Snapshot Server",
+          "editor": "lw_time"
+        },
+        {
+          "id": "GV5",
+          "name": "Latest Snapshot News At",
+          "editor": "lw_time"
+        }
+      ],
+      "cmds": {
+        "sends": [
+          {
+            "id": "DON",
+            "name": "Snapshot Started"
+          },
+          {
+            "id": "DOF",
+            "name": "Snapshot Finished"
+          },
+          {
+            "id": "DFOF",
+            "name": "Snapshot Failed"
+          }
+        ],
+        "accepts": [
+          {
+            "id": "CHECK",
+            "name": "Check Now"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "server",
+      "name": "Linode Server",
+      "icon": "GenericRspCtl",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Server",
+          "editor": "lw_state"
+        },
+        {
+          "id": "GV1",
+          "name": "Answers",
+          "editor": "lw_answers"
+        },
+        {
+          "id": "GV12",
+          "name": "Nightly Backup",
+          "editor": "lw_backup"
+        },
+        {
+          "id": "GV9",
+          "name": "Last Backup",
+          "editor": "lw_time"
+        },
+        {
+          "id": "GV13",
+          "name": "Backups Turned On",
+          "editor": "lw_yesno"
+        },
+        {
+          "id": "GV7",
+          "name": "Snapshot",
+          "editor": "lw_snap"
+        },
+        {
+          "id": "GV10",
+          "name": "Snapshot Started At",
+          "editor": "lw_time"
+        },
+        {
+          "id": "GV11",
+          "name": "Snapshot Stopped At",
+          "editor": "lw_time"
+        },
+        {
+          "id": "GV8",
+          "name": "Hours Since Snapshot",
+          "editor": "lw_hours"
+        },
+        {
+          "id": "GV2",
+          "name": "CPU",
+          "editor": "lw_percent"
+        },
+        {
+          "id": "GV3",
+          "name": "Network In (Mbps)",
+          "editor": "lw_number"
+        },
+        {
+          "id": "GV4",
+          "name": "Network Out (Mbps)",
+          "editor": "lw_number"
+        },
+        {
+          "id": "GV5",
+          "name": "Transfer This Month (GB)",
+          "editor": "lw_number"
+        },
+        {
+          "id": "GV6",
+          "name": "Transfer Allowance (GB)",
+          "editor": "lw_number"
+        },
+        {
+          "id": "GV15",
+          "name": "Transfer Used",
+          "editor": "lw_percent"
+        },
+        {
+          "id": "GV16",
+          "name": "Extra Transfer Billed (GB)",
+          "editor": "lw_number"
+        },
+        {
+          "id": "GV14",
+          "name": "Auto Restart",
+          "editor": "lw_onoff"
+        },
+        {
+          "id": "GV21",
+          "name": "Location",
+          "editor": "lw_time"
+        },
+        {
+          "id": "GV22",
+          "name": "System",
+          "editor": "lw_time"
+        },
+        {
+          "id": "GV23",
+          "name": "IP Address",
+          "editor": "lw_time"
+        },
+        {
+          "id": "GV18",
+          "name": "Memory (GB)",
+          "editor": "lw_number"
+        },
+        {
+          "id": "GV19",
+          "name": "Processors",
+          "editor": "lw_count"
+        },
+        {
+          "id": "GV20",
+          "name": "Disk Size (GB)",
+          "editor": "lw_number"
+        }
+      ],
+      "cmds": {
+        "sends": [
+          {
+            "id": "DON",
+            "name": "Snapshot Started"
+          },
+          {
+            "id": "DOF",
+            "name": "Snapshot Finished"
+          },
+          {
+            "id": "DFOF",
+            "name": "Snapshot Failed"
+          }
+        ],
+        "accepts": [
+          {
+            "id": "RESTART",
+            "name": "Restart Server"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ],
+  "linkdefs": []
+}
