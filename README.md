@@ -18,14 +18,22 @@ Know your server backups really ran. Linode Watch tells you on your phone and on
 4. Reload the eisy page, open the Linode Watch controller node and press Send Test Alert. Your phone gets a test alert.
 
 ### Alexa alerts, step by step (requires the Alexa Devices plugin)
-1. In the eisy plugin store, install Alexa Devices (version 2.1 or newer): https://github.com/macjeff/alexa-devices-eisy
+1. In the eisy plugin store, install Alexa Devices (version 2.2 or newer): https://github.com/macjeff/alexa-devices-eisy
 2. In your Amazon account, turn on 2-step verification with an authenticator app (text message codes do not work).
 3. On the Alexa Devices Configuration page enter your Amazon email and password.
 4. Type a new 6 digit code from the authenticator app in code within about 30 seconds, press Save and restart Alexa Devices once.
 5. Wait about 2 minutes until your Echo devices show as nodes.
 6. On the Linode Watch Configuration page add the setting alexa_alerts with the value yes and press Save. No restart is needed.
 7. Reload the eisy page, open the Linode Watch controller node and press Send Test Alert. Your Echo says: Linode Watch. Test alert. Spoken alerts are working.
-Optional: alexa_device picks one Echo (empty or 0 = All Devices; otherwise its place in the Alexa Devices Target list). alexa_message sets your own wording.
+Optional: alexa_device picks one Echo by its name (for example Kitchen) or its number; leave it empty and every Echo speaks. Names need Alexa Devices 2.2 or newer. alexa_message sets your own wording.
+
+### Pick which Echo speaks
+By default every Echo speaks. To use just one:
+1. In eisy-ui, open the Alexa Devices plugin and click its Announcements node.
+2. Press Set Target. The list shows every Echo and speaker group with its number, like Kitchen (5) or Jeffs office (11). Do not choose one; just read it and close the list.
+3. Open the Linode Watch Configuration page, add the setting alexa_device, and type the name (Kitchen) or the number (5). Press Save.
+4. Press Send Test Alert on the Linode Watch controller node and listen. The Echo you picked should speak.
+A name or a number both work. If two Echos have similar names, type the whole name. To pick the Echo for one message only, start alexa_message with [device Kitchen] or [device 5].
 
 ### Daily backup report, step by step
 1. On the Linode Watch Configuration page add the setting report_time with a time such as 7:00 AM and press Save.
